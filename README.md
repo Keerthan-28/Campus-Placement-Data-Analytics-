@@ -16,8 +16,8 @@ An officials-only campus placement analytics, record validation, and prediction 
 - **Allowlisted SQL analytics & automated approved requirements**:
   - `PlacementAnalyticsService` serves deduplicated student counts, placement rates, branch/cohort breakdowns, scale-separated CGPA stats, unit-separated salary stats, skill frequencies, internship statistics, and explicit `unavailable_attributes` flags.
   - `RequirementManager` compiles natural-language analytical requests into structured specifications; once approved by an Authorized Reviewer, approved configurations automatically and idempotently execute on every subsequent upload (`approved_requirements` node) and publish to `dashboard_snapshots`.
-  - Natural-language dashboard queries are routed by Qwen exclusively to a bounded set of read-only analytics tools—the LLM never writes or executes raw SQL.
-- **Leakage-free Machine Learning & baseline comparison**:
+  - Qwen converts natural-language dashboard queries into structured requests for allowlisted read-only analytics tools.
+- **Model evaluation and baseline comparison**:
   - Trains per-grading-scale `RandomForestClassifier` (placement status) and per-(scale, salary-unit) `RandomForestRegressor` (annual CTC) pipelines with configurable pre-placement features (`ssc_p`, `hsc_p`, `degree_p`, `mba_p`, `etest_p`, `workex`, `degree_t`, `specialisation`), deduplicating any extra column that shares a source mapping or observed values with canonical `cgpa`/`branch`.
   - Hyperparameter tuning and CV comparisons (`DummyClassifier`/`LogisticRegression` via 5-fold `StratifiedKFold`; `DummyRegressor`/`Ridge` via 5-fold `KFold`) run strictly on the 75% training split, keeping the 25% held-out evaluation split independent.
   - SHA-256 verified model artifacts (`model_versions`) and grouped permutation importance scores.
@@ -140,7 +140,11 @@ npm run build
 
 ## Release and deployment
 
-The Git repository is for source, migrations, and tests. Keep `.env`, institutional datasets, generated models, and the institutional audit report outside Git. Start with a private GitHub repository and review its access before granting collaborators entry. GitHub Actions validates both Compose configurations, builds both runtime images, and runs the backend suite.
+This repository can be published publicly. The running application requires official accounts and should remain on an institution-controlled network. Keep `.env`, institutional datasets, generated models, backups, and private audit reports outside Git. GitHub Actions validates both Compose configurations, builds both runtime images, and runs the backend suite.
+
+For a demo, upload the [synthetic placement dataset](examples/synthetic-placement.csv). It contains six fictional records with explicit salary units and a declared grading scale. It exercises upload, validation, and the dashboard. The sample is below the minimum size for model training.
+
+Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 For a release, select a unique `PLACEMENT_RELEASE` tag in the host's private `.env`. Set a strong database password, leave secure cookies enabled, and run the app behind an institution-managed HTTPS reverse proxy. Keep the app bound to loopback when the proxy is on the same host. Back up PostgreSQL and the named upload and model volumes before updating an existing deployment.
 

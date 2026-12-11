@@ -21,11 +21,24 @@ datasets/
 PROJECT_PLAN_AUDIT.md
 backend/uploads/
 backend/model-artifacts/
+*.csv
+!examples/synthetic-placement.csv
+*.xls
+*.xlsx
+*.xlsm
+*.parquet
+*.db
 *.pkl
 *.joblib
 *.sqlite
 *.sqlite3
 *.log
+*.dump
+*.bak
+*.pem
+*.key
+*.p12
+*.pfx
 
 # OS files
 .DS_Store
