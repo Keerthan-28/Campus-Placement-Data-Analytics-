@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+npm-debug.log*
+
+# Runtime uploads, private datasets, and trained model artifacts
+datasets/
+PROJECT_PLAN_AUDIT.md
+backend/uploads/
+backend/model-artifacts/
+*.pkl
+*.joblib
+*.sqlite
+*.sqlite3
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

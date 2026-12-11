@@ -1,0 +1,25 @@
+{
+  "name": "campus-placement-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "lucide-react": "^1.90.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.13",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.1.13",
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "tar": "8.0.2"
+  }
+}
